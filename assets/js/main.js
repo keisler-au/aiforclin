@@ -135,9 +135,26 @@ function showSendStatus(type, message, id = null) {
   status.style.color = textColor;
 }
 
+const activeFormSubmissions = new Map();
+
+function finishFormSubmission(formType, submission) {
+  if (activeFormSubmissions.get(formType) !== submission) return;
+  if (submission.widgetId !== null) {
+    turnstile.remove(submission.widgetId);
+    submission.widgetId = null;
+  }
+  activeFormSubmissions.delete(formType);
+  const submitBtn = document.getElementById(formType === "contact" ? "submit-btn-contact" : "submit-btn");
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.textContent = submission.originalBtnText || "Submit Request";
+  }
+}
+
 async function submitForm(token, formData, originalBtnText, formType) {
-  formData.append("cf-turnstile-response", token);
+  formData.set("cf-turnstile-response", token);
   const emailStatusId = formType === "contact" ? "email-status-contact" : "email-status";
+  let hardTimeout;
   try {
     hardTimeout = setTimeout(() => {
       showSendStatus(
@@ -157,7 +174,9 @@ async function submitForm(token, formData, originalBtnText, formType) {
 
     showSendStatus(
       "success",
-      "Thank you! Your booking request was submitted successfully. We'll be in touch shortly.",
+      formType === "contact"
+        ? "Thank you! Your message was submitted successfully. We'll be in touch shortly."
+        : "Thank you! Your booking request was submitted successfully. We'll be in touch shortly.",
       emailStatusId
     );
     document.getElementById(formType === "contact" ? "form-contact" : "form").reset();
@@ -170,22 +189,19 @@ async function submitForm(token, formData, originalBtnText, formType) {
     );
   } finally {
     clearTimeout(hardTimeout);
-    const submitBtn = document.getElementById(formType === "contact" ? "submit-btn-contact" : "submit-btn");
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalBtnText || "Submit Request";
-    }
   }
 }
 
 function setupFormSubmission(type = "booking") {
+  if (activeFormSubmissions.has(type)) return null;
   const honeypotField = document.getElementById(type === "contact" ? "website-contact" : "website");
   if (honeypotField.value) {
     showSendStatus(
       "success",
       "Thank you! Your message was submitted successfully. We'll be in touch shortly.",
+      type === "contact" ? "email-status-contact" : "email-status",
     );
-    return;
+    return null;
   }
   const submitBtn =  document.getElementById(type === "contact" ? "submit-btn-contact" : "submit-btn");
   let originalBtnText;
@@ -194,27 +210,65 @@ function setupFormSubmission(type = "booking") {
     originalBtnText = submitBtn.textContent;
     submitBtn.textContent = "Submitting...";
   }
+  activeFormSubmissions.set(type, {
+    originalBtnText,
+    widgetId: null,
+    consumed: false,
+  });
   return originalBtnText;
 }
 
 function renderTurnstile(formData, originalBtnText, id = "#cf-turnstile") {
-  turnstile.remove(id);
-  turnstile.render(id, {
-    sitekey: "0x4AAAAAABx7osAcNS_e9_7w",
-    size: "normal",
-    theme: "auto",
-    callback: async function (token) {
-      const formType = id === "#cf-turnstile-contact" ? "contact" : "booking";
-      await submitForm(token, formData, originalBtnText, formType);
-    },
-  });
+  const formType = id === "#cf-turnstile-contact" ? "contact" : "booking";
+  const submission = activeFormSubmissions.get(formType);
+  const failChallenge = () => {
+    if (activeFormSubmissions.get(formType) !== submission || submission.consumed) return;
+    showSendStatus(
+      "error",
+      "Verification could not be completed. Please click Submit to try again.",
+      formType === "contact" ? "email-status-contact" : "email-status",
+    );
+    finishFormSubmission(formType, submission);
+  };
+  try {
+    submission.widgetId = turnstile.render(id, {
+      sitekey: "0x4AAAAAABx7osAcNS_e9_7w",
+      size: "normal",
+      theme: "auto",
+      "refresh-expired": "never",
+      "refresh-timeout": "never",
+      retry: "never",
+      "error-callback": failChallenge,
+      "expired-callback": failChallenge,
+      "timeout-callback": failChallenge,
+      callback: async function (token) {
+        // A refreshed token must never resend the captured form data.
+        if (activeFormSubmissions.get(formType) !== submission || submission.consumed) return;
+        submission.consumed = true;
+        try {
+          if (submission.widgetId !== null) {
+            turnstile.remove(submission.widgetId);
+            submission.widgetId = null;
+          }
+          await submitForm(token, formData, originalBtnText, formType);
+        } finally {
+          finishFormSubmission(formType, submission);
+        }
+      },
+    });
+  } catch (err) {
+    console.error("Error loading verification: ", err);
+    failChallenge();
+  }
 }
 
 async function submitFormContact() {
   const originalBtnText = setupFormSubmission("contact");
+  if (originalBtnText === null) return;
   const formData = new FormData();
   formData.append("email_address", document.getElementById("email-contact").value);
   formData.append("name", document.getElementById("name-contact").value);
+  formData.append("phone", document.getElementById("phone-contact").value);
   formData.append(
     "message",
     JSON.stringify({
@@ -229,10 +283,12 @@ async function submitFormContact() {
 
 async function submitFormBooking() {
   const originalBtnText = setupFormSubmission();
+  if (originalBtnText === null) return;
   const formData = new FormData();
 
   formData.append("email_address", document.getElementById("email").value);
   formData.append("name", document.getElementById("name").value);
+  formData.append("phone", document.getElementById("phone").value);
   formData.append(
     "message",
     JSON.stringify({
