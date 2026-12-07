@@ -1,0 +1,220 @@
+/* Use the site's typography and controls without a surrounding card. */
+.readiness-divider {
+  border: 0;
+  border-top: 1px solid var(--text-light);
+  margin: 1.5rem 0;
+}
+
+.readiness-assessment {
+  padding: 140px 20px 24px;
+  min-height: 100svh;
+}
+
+.readiness-assessment .page-header {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  gap: 0;
+}
+
+.readiness-assessment .page-header h1 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin-bottom: 0.5rem;
+}
+
+.readiness-assessment .page-header p {
+  font-size: var(--font-md);
+}
+
+/* Keep each question at the same position; the introduction stays on its own screen. */
+.readiness-assessment[data-view="question"] .page-header,
+.readiness-assessment[data-view="question"] .readiness-disclaimer,
+body:has(.readiness-assessment[data-view="question"]) .site-footer {
+  display: none;
+}
+
+.readiness-assessment[data-view="question"] #readiness-app {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.readiness-assessment[data-view="question"] .mb-1 {
+  margin-bottom: 0.5rem;
+}
+
+.readiness-assessment[data-view="question"] h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin-top: 0.75rem;
+}
+
+.readiness-assessment .form-navigation {
+  flex-direction: row;
+  margin-top: 0.75rem;
+  padding-top: 0;
+  border: 0;
+}
+
+.readiness-assessment .form-navigation .btn {
+  width: auto;
+  margin: 0;
+  padding: 10px 18px;
+}
+
+.readiness-assessment #readiness-app {
+  overflow-wrap: anywhere;
+}
+
+.readiness-options {
+  border: 0;
+  min-width: 0;
+}
+
+.readiness-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  margin-bottom: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--border-dark);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.readiness-option:hover,
+.readiness-option:has(input:checked) {
+  border-color: var(--primary-gold);
+  background: var(--hover-bg);
+  color: var(--white);
+}
+
+.readiness-option input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary-gold);
+}
+
+.readiness-option:focus-within,
+.readiness-assessment .btn:focus-visible {
+  outline: 3px solid var(--focus-yellow);
+  outline-offset: 3px;
+}
+
+.readiness-assessment .btn {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.readiness-assessment .btn:hover,
+.readiness-assessment .btn:focus {
+  transform: none;
+}
+
+.readiness-assessment .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: transparent;
+  color: var(--primary-gold);
+}
+
+.readiness-progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--border-dark);
+  color: var(--primary-gold);
+}
+
+.readiness-progress::-webkit-progress-bar {
+  background: var(--border-dark);
+}
+
+.readiness-progress::-webkit-progress-value {
+  background: var(--primary-gold);
+}
+
+.readiness-progress::-moz-progress-bar {
+  background: var(--primary-gold);
+}
+
+.readiness-score {
+  font-size: clamp(2.5rem, 10vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.readiness-flag {
+  border-left: 4px solid var(--primary-gold);
+  padding: 1rem;
+  background: var(--card-bg);
+}
+
+@media (max-width: 768px) {
+  .readiness-assessment {
+    padding: 136px 16px 20px;
+  }
+
+  .readiness-assessment[data-view="question"] {
+    font-size: var(--font-base);
+    line-height: 1.4;
+  }
+
+  .readiness-actions {
+    flex-direction: column;
+  }
+
+  .readiness-actions .btn {
+    width: 100%;
+  }
+}
+
+@media print {
+  body:has(.readiness-assessment) {
+    --primary-gold: #000;
+    --text-light: #000;
+    --white: #000;
+    --border-dark: #ddd;
+    --card-bg: transparent;
+  }
+
+  body:has(.readiness-assessment) .site-nav,
+  body:has(.readiness-assessment) .banner-container,
+  body:has(.readiness-assessment) .site-footer,
+  .readiness-actions,
+  .readiness-assessment .form-navigation {
+    display: none !important;
+  }
+
+  .readiness-assessment,
+  .readiness-assessment .page-header,
+  .readiness-assessment #readiness-app {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .readiness-assessment #readiness-app {
+    break-inside: auto;
+  }
+
+  .readiness-assessment .page-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .readiness-metric,
+  .readiness-flag,
+  .readiness-assessment p {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Practice Readiness Assessment</title>
+  <meta name="description" content="A free, browser-only self-assessment of your practice's AI readiness.">
+</head>
+<body class="ra-document">
+<!-- Copy from the style element through the closing script to embed this tool.
+     The destination must allow inline CSS and JavaScript. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap');
+
+/* Scoped styles; Oswald loads from Google Fonts. No website stylesheets required. */
+.ra-document { margin: 0; background: #0a1628; }
+.ra-tool .ra-divider {
+  border: 0;
+  border-top: 1px solid var(--ra-text-light);
+  margin: 1.5rem 0;
+}
+.ra-tool {
+  --ra-primary-gold: #d4af37;
+  --ra-gold-light: #f4e4bc;
+  --ra-bg-primary: #0a1628;
+  --ra-bg-secondary: #0f1e36;
+  --ra-border-dark: #2a3f5f;
+  --ra-text-light: #b8c5d6;
+  --ra-white: #fff;
+  --ra-focus-yellow: #f6e05e;
+  --ra-hover-bg: rgba(212, 175, 55, 0.15);
+  --ra-card-bg: rgba(212, 175, 55, 0.08);
+  --ra-font-base: 0.9rem;
+  --ra-font-md: 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--ra-white);
+  background: var(--ra-bg-primary);
+  color-scheme: dark;
+}
+.ra-tool, .ra-tool * { box-sizing: border-box; }
+.ra-tool :where(h1, h2, h3, h4, p, fieldset, legend) { margin: 0; padding: 0; }
+.ra-tool :where(h1, h2) { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 600; }
+.ra-tool h2 { font-size: 1.5rem; }
+.ra-tool a { color: var(--ra-primary-gold); text-decoration: none; }
+.ra-tool .ra-page-header { text-align: center; }
+.ra-tool .ra-page-header h1 { text-transform: uppercase; letter-spacing: 2px; }
+.ra-tool .ra-page-header p { color: var(--ra-text-light); }
+.ra-tool .ra-card-text { color: var(--ra-text-light); line-height: 1.6; }
+.ra-tool .ra-card-title { font-size: 1.2rem; color: var(--ra-primary-gold); font-weight: 600; }
+.ra-tool .ra-text-gold { color: var(--ra-primary-gold); }
+.ra-tool .ra-text-sm { font-size: 0.875rem; }
+.ra-tool .ra-text-2xl { font-size: 1.3rem; }
+.ra-tool .ra-mb-05 { margin-bottom: 0.5rem; }
+.ra-tool .ra-mb-1 { margin-bottom: 1rem; }
+.ra-tool .ra-mb-2 { margin-bottom: 2rem; }
+.ra-tool .ra-mt-0 { margin-top: 0; }
+.ra-tool .ra-mt-2 { margin-top: 2rem; }
+.ra-tool .ra-flex { display: flex; }
+.ra-tool .ra-wrap { flex-wrap: wrap; }
+.ra-tool .ra-justify-between { justify-content: space-between; }
+.ra-tool .ra-gap-05 { gap: 0.5rem; }
+.ra-tool .ra-gap-1 { gap: 1rem; }
+.ra-tool .ra-form-navigation { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.ra-tool .ra-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 12px 30px;
+  border: 2px solid var(--ra-primary-gold);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ra-primary-gold);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.ra-tool .ra-btn:hover, .ra-tool .ra-btn:focus {
+  background: var(--ra-primary-gold);
+  color: var(--ra-bg-primary);
+}
+.ra-tool .ra-btn-secondary { border-color: var(--ra-border-dark); color: var(--ra-text-light); }
+.ra-tool .ra-btn-secondary:hover, .ra-tool .ra-btn-secondary:focus {
+  background: var(--ra-hover-bg);
+  border-color: var(--ra-primary-gold);
+  color: var(--ra-primary-gold);
+}
+@media print {
+  .ra-document { background: #fff; }
+  .ra-tool { color-scheme: light; min-height: 0; color: #000; }
+  .ra-tool .ra-btn { display: none !important; }
+}
+
+/* Assessment-specific controls and responsive layout. */
+.ra-tool {
+  max-width: 900px;
+  margin-inline: auto;
+  padding: 24px 20px;
+  min-height: 100svh;
+}
+
+.ra-tool .ra-page-header {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  gap: 0;
+}
+
+.ra-tool .ra-page-header h1 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin-bottom: 0.5rem;
+}
+
+.ra-tool .ra-page-header p {
+  font-size: var(--ra-font-md);
+}
+
+/* Keep each question at the same position; the introduction stays on its own screen. */
+.ra-tool[data-view="question"] .ra-page-header,
+.ra-tool[data-view="question"] .ra-disclaimer {
+  display: none;
+}
+
+.ra-tool[data-view="question"] #ra-app {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.ra-tool[data-view="question"] .ra-mb-1 {
+  margin-bottom: 0.5rem;
+}
+
+.ra-tool[data-view="question"] h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin-top: 0.75rem;
+}
+
+.ra-tool .ra-form-navigation {
+  flex-direction: row;
+  margin-top: 0.75rem;
+  padding-top: 0;
+  border: 0;
+}
+
+.ra-tool .ra-form-navigation .ra-btn {
+  width: auto;
+  margin: 0;
+  padding: 10px 18px;
+}
+
+.ra-tool #ra-app {
+  overflow-wrap: anywhere;
+}
+
+.ra-tool .ra-options {
+  border: 0;
+  min-width: 0;
+}
+
+.ra-tool .ra-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  margin-bottom: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--ra-border-dark);
+  border-radius: 8px;
+  background: var(--ra-bg-primary);
+  color: var(--ra-text-light);
+  cursor: pointer;
+}
+
+.ra-tool .ra-option:hover,
+.ra-tool .ra-option:has(input:checked) {
+  border-color: var(--ra-primary-gold);
+  background: var(--ra-hover-bg);
+  color: var(--ra-white);
+}
+
+.ra-tool .ra-option input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ra-primary-gold);
+}
+
+.ra-tool .ra-option:focus-within,
+.ra-tool .ra-btn:focus-visible {
+  outline: 3px solid var(--ra-focus-yellow);
+  outline-offset: 3px;
+}
+
+.ra-tool .ra-btn {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ra-tool .ra-btn:hover,
+.ra-tool .ra-btn:focus {
+  transform: none;
+}
+
+.ra-tool .ra-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: transparent;
+  color: var(--ra-primary-gold);
+}
+
+.ra-tool .ra-progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ra-border-dark);
+  color: var(--ra-primary-gold);
+}
+
+.ra-tool .ra-progress::-webkit-progress-bar {
+  background: var(--ra-border-dark);
+}
+
+.ra-tool .ra-progress::-webkit-progress-value {
+  background: var(--ra-primary-gold);
+}
+
+.ra-tool .ra-progress::-moz-progress-bar {
+  background: var(--ra-primary-gold);
+}
+
+.ra-tool .ra-score {
+  font-size: clamp(2.5rem, 10vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ra-tool .ra-flag {
+  border-left: 4px solid var(--ra-primary-gold);
+  padding: 1rem;
+  background: var(--ra-card-bg);
+}
+
+@media (max-width: 768px) {
+  .ra-tool {
+    padding: 16px;
+  }
+
+  .ra-tool[data-view="question"] {
+    font-size: var(--ra-font-base);
+    line-height: 1.4;
+  }
+
+  .ra-tool .ra-actions {
+    flex-direction: column;
+  }
+
+  .ra-tool .ra-actions .ra-btn {
+    width: 100%;
+  }
+}
+
+@media print {
+  .ra-tool {
+    --ra-primary-gold: #000;
+    --ra-text-light: #000;
+    --ra-white: #000;
+    --ra-border-dark: #ddd;
+    --ra-card-bg: transparent;
+  }
+
+  .ra-tool .ra-actions,
+  .ra-tool .ra-form-navigation {
+    display: none !important;
+  }
+
+  .ra-tool,
+  .ra-tool .ra-page-header,
+  .ra-tool #ra-app {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .ra-tool #ra-app {
+    break-inside: auto;
+  }
+
+  .ra-tool .ra-page-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .ra-tool .ra-metric,
+  .ra-tool .ra-flag,
+  .ra-tool p {
+    break-inside: avoid;
+  }
+}
+</style>
+<div class="ra-container ra-max-w-900 ra-tool">
+  <header class="ra-page-header ra-page-header--single">
+    <div>
+      <h1>AI Practice <span class="ra-text-gold">Readiness</span></h1>
+      <p>Explore how prepared your practice is to use artificial intelligence safely, ethically and effectively.</p>
+    </div>
+  </header>
+
+  <section id="ra-app" aria-labelledby="ra-heading"></section>
+  <noscript><p class="ra-card-text">Please enable JavaScript to complete the readiness assessment. Your answers are processed in your browser.</p></noscript>
+  <p class="ra-card-text ra-text-sm ra-mt-2 ra-disclaimer"><i>Educational self-assessment only. Not a validated instrument, legal compliance audit, cybersecurity
+    assessment or substitute for independent professional advice. Responses are processed in your browser; this
+    assessment does not transmit or store them. Do not enter client information.</i></p>
+</div>
+
+
+<script>
+(() => {
+  "use strict";
+
+        const Q = [
+            ['AI awareness', 1, 'Are you aware of where AI is being used within your practice, including by administrative staff and within existing software?', 'Map current and proposed AI uses, including built-in features and personal accounts.'],
+            ['Informed consent', 0, 'Do you have a process for obtaining meaningful, specific and appropriately documented client consent for relevant uses of AI?', 'Develop a clear consent process that explains the purpose, relevant risks and alternatives.', true],
+            ['Client rights and autonomy', 0, 'Can clients decline or withdraw consent for AI use without compromising their access to or quality of care?', 'Establish a workable non-AI alternative and explain how withdrawal is handled, including limits on previously processed data.', true],
+            ['Software settings', 1, 'Have you reviewed default AI settings within existing software and established a process for assessing newly introduced AI features?', 'Audit existing settings and assign responsibility for reviewing software changes.'],
+            ['Appropriate use', 0, 'Have you identified which tasks AI is suitable for, which require additional safeguards and which should remain human-led?', 'Create a risk-based list of permitted, restricted and unsuitable uses.'],
+            ['Clinical oversight', 0, 'Do you have a process for reviewing AI-generated material, with the level of review proportionate to its intended use and risks?', 'Define review standards, from basic checks for low-risk material to comprehensive verification for consequential outputs.', true],
+            ['AI literacy', 1, 'Do clinicians and administrative staff understand the limitations of AI tools, including inaccuracies, bias, omissions and overconfidence?', 'Provide role-specific training and practical examples of AI failures.'],
+            ['Tool selection', 1, 'Do you have a process for evaluating AI tools before adoption, including evidence where relevant, privacy safeguards, suitability and limitations?', 'Use a consistent vendor assessment and document why each tool is approved or rejected.'],
+            ['Client use of AI', 2, 'Are clinicians equipped to have informed, constructive conversations with clients about their own use of AI for mental health advice and support?', 'Develop conversation prompts about benefits, limitations, privacy and when to seek human support.'],
+            ['Operational efficiency', 2, 'Have you systematically identified administrative, educational and other practice activities where AI could provide meaningful benefits with manageable risks?', 'Identify low-risk repetitive tasks and assess whether AI actually improves them.'],
+            ['Ongoing evaluation', 2, 'Do you periodically evaluate whether AI is improving efficiency, quality of work or client care, while monitoring unintended consequences?', 'Set review dates and assess quality, time savings, client experience and unintended effects.']];
+
+  const labels = [
+    'Not yet considered',
+    'Aware, but not addressed',
+    'Partially addressed',
+    'Established approach',
+    'Established and regularly reviewed',
+    'Not applicable — deliberately excluded or not relevant',
+  ];
+  const groups = ['Safety & ethics', 'Knowledge & capability', 'Effectiveness'];
+  const answers = Array(Q.length).fill(null);
+  const app = document.getElementById('ra-app');
+  const assessment = app.closest('.ra-tool');
+  let i = 0;
+
+  function show(html, moveFocus = true) {
+    app.innerHTML = html;
+    if (moveFocus) {
+      const heading = document.getElementById('ra-heading');
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }
+
+  function start(moveFocus = true) {
+    assessment.dataset.view = 'intro';
+    show(`
+      <hr class="ra-divider" />
+      <h2 id="ra-heading" class="ra-mb-1">How AI-ready is your practice?</h2>
+            <p class="ra-text-gold ra-text-sm ra-mb-1">Free self-assessment · ${Q.length} questions</p>
+
+      <p class="ra-card-text ra-mb-1">Suitable for solo practitioners, clinics and mental health organisations, including those not currently using AI.</p>
+      <p class="ra-card-text ra-mb-1">Approximately 5 minutes · Personalised results · No sign-up required</p>
+      <button type="button" class="ra-btn ra-mt-0" data-action="question">Start assessment →</button>
+    `, moveFocus);
+  }
+
+  function progress(value, max, label) {
+    return `<progress class="ra-progress" value="${value}" max="${max}" aria-label="${label}">${Math.round(value / max * 100)}%</progress>`;
+  }
+
+  function question() {
+    assessment.dataset.view = 'question';
+    const q = Q[i];
+    show(`
+      <p class="ra-text-gold ra-text-sm ra-mb-1">Question ${i + 1} of ${Q.length} · ${groups[q[1]]}</p>
+      ${progress(i + 1, Q.length, 'Question progress')}
+      <h2 id="ra-heading" class="ra-mt-2 ra-mb-1">${q[0]}</h2>
+      <p id="ra-prompt" class="ra-mb-1">${q[2]}</p>
+      <fieldset class="ra-options" aria-describedby="ra-prompt">
+        <legend class="ra-card-text ra-mb-1">Choose the best description of your practice.</legend>
+        ${labels.map((label, n) => n === 5 && ![1, 2, 10].includes(i) ? '' : `
+          <label class="ra-option">
+            <input type="radio" name="ra-answer" value="${n}" ${answers[i] === n ? 'checked' : ''}>
+            <span>${label}</span>
+          </label>
+        `).join('')}
+      </fieldset>
+      <div class="ra-form-navigation">
+        <button type="button" class="ra-btn ra-btn-secondary ra-mt-0" data-action="back">← Back</button>
+        <button type="button" id="ra-next" class="ra-btn ra-mt-0" data-action="next" ${answers[i] === null ? 'disabled' : ''}>${i === Q.length - 1 ? 'See my results' : 'Next →'}</button>
+      </div>
+    `);
+  }
+
+  function calc(indices) {
+    const scored = indices.map(j => answers[j]).filter(x => x !== 5 && x !== null);
+    return scored.length ? Math.round(scored.reduce((sum, x) => sum + x, 0) / (scored.length * 4) * 100) : null;
+  }
+
+  function results() {
+    assessment.dataset.view = 'results';
+    const pct = calc(Q.map((_, j) => j));
+    const flags = Q.map((q, j) => ({ q, j })).filter(({ q, j }) => q[4] && answers[j] < 3);
+    const priorities = Q.map((q, j) => ({ q, j }))
+      .filter(({ j }) => answers[j] < 3)
+      .sort((a, b) => Number(!!b.q[4]) - Number(!!a.q[4]) || answers[a.j] - answers[b.j]);
+    const band = pct <= 25 ? 'Foundational' : pct <= 50 ? 'Developing' : pct <= 75 ? 'Established' : 'Advanced';
+    show(`
+      <p class="ra-text-gold ra-text-sm ra-mb-1">Your practice readiness profile</p>
+      <h2 id="ra-heading" class="ra-mb-1">${band} readiness</h2>
+      <p class="ra-score ra-text-gold">${pct}%</p>
+      <p class="ra-card-text ra-mb-2">Indicative self-reported score · ${answers.filter(x => x !== 5).length} of ${Q.length} questions scored</p>
+      ${flags.length ? `
+        <div class="ra-flag ra-mb-2">
+          <h3 class="ra-card-title ra-mb-05">Priority areas for review</h3>
+          <p>Consider reviewing your approach to ${flags.map(x => x.q[0].toLowerCase()).join(', ')}. Consider further education or advice where appropriate.</p>
+        </div>
+      ` : ''}
+      <h3 class="ra-text-2xl ra-mb-1">Your three readiness areas</h3>
+      ${groups.map((group, k) => {
+        const p = calc(Q.map((q, j) => q[1] === k ? j : -1).filter(j => j >= 0));
+        return `
+          <div class="ra-metric ra-mb-1">
+            <div class="ra-flex ra-justify-between ra-gap-05 ra-mb-05"><strong>${group}</strong><span>${p === null ? 'N/A' : p + '%'}</span></div>
+            ${p === null ? '' : progress(p, 100, group)}
+          </div>
+        `;
+      }).join('')}
+      <h3 class="ra-text-2xl ra-mt-2 ra-mb-1">Recommended next steps</h3>
+      ${priorities.length ? priorities.map(({ q }) => `
+        <div class="ra-mb-1"><h4 class="ra-card-title ra-mb-05">${q[0]}</h4><p class="ra-card-text">${q[3]}</p></div>
+      `).join('') : '<p class="ra-card-text">Maintain regular reviews and test whether your processes remain effective as tools and practice needs change.</p>'}
+      <h3 class="ra-text-2xl ra-mt-2 ra-mb-1">Question-by-question review</h3>
+      ${Q.map((q, j) => `
+        <p class="ra-mb-1"><strong>${j + 1}. ${q[0]}</strong><br><span class="ra-card-text">${labels[answers[j]]}</span></p>
+      `).join('')}
+      <p class="ra-card-text ra-text-sm ra-mt-2">Scoring bands are illustrative, not validated. A high score does not establish compliance or guarantee safe AI use. Excluded items are not scored.</p>
+      <div class="ra-actions ra-flex ra-wrap ra-gap-1 ra-mt-2">
+        <button type="button" class="ra-btn ra-mt-0" data-action="print">Print / save as PDF</button>
+        <button type="button" class="ra-btn ra-btn-secondary ra-mt-0" data-action="review">Review answers</button>
+        <button type="button" class="ra-btn ra-btn-secondary ra-mt-0" data-action="restart">Start again</button>
+        <a class="ra-btn ra-btn-secondary ra-mt-0" href="https://aiforclin.circle.so/c/resources">Explore AI for Clinicians resources</a>
+      </div>
+    `);
+  }
+
+  app.addEventListener('change', event => {
+    if (event.target.name !== 'ra-answer') return;
+    answers[i] = Number(event.target.value);
+    document.getElementById('ra-next').disabled = false;
+  });
+
+  app.addEventListener('click', event => {
+    const button = event.target.closest('button[data-action]');
+    if (!button || button.disabled) return;
+    switch (button.dataset.action) {
+      case 'question': question(); break;
+      case 'back': if (i === 0) start(); else { i--; question(); } break;
+      case 'next':
+        if (answers[i] === null) return;
+        if (i === Q.length - 1) results(); else { i++; question(); }
+        break;
+      case 'print': window.print(); break;
+      case 'review': i = 0; question(); break;
+      case 'restart': answers.fill(null); i = 0; start(); break;
+    }
+  });
+
+  start(false);
+})();
+</script>
+<!-- End of self-contained readiness tool. -->
+</body>
+</html>

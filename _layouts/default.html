@@ -47,6 +47,10 @@
     <link rel="stylesheet" href="{{ '/assets/css/page-styles/commercial-subscription.css' | relative_url }}" />
     <link rel="stylesheet" href="{{ '/assets/css/page-styles/book.css' | relative_url }}" />
 
+    {% for stylesheet in page.page_styles %}
+    <link rel="stylesheet" href="{{ stylesheet | relative_url }}" />
+    {% endfor %}
+
     <!-- Page Scripts -->
     <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/banner.js' | relative_url }}"></script>
@@ -57,7 +61,7 @@
   </head>
   <body>
     {% include nav-bar.html %}
-    {% include banner.html %}
+    {% unless page.hide_banner %}{% include banner.html %}{% endunless %}
     <!-- {% if page.subnav %} {% include sub-nav.html %} {% endif %} -->
 
     <main id="main" role="main">
